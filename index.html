@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8 · Comparison & Contrast Paragraphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5EFE4;
+    --paper-deep:#EBE3D2;
+    --ink:#1B1410;
+    --ink-soft:#3E2F25;
+    --teal:#0E4D4F;
+    --teal-deep:#073638;
+    --terra:#C24914;
+    --terra-soft:#E2682A;
+    --gold:#B58840;
+    --rule:#C9BBA3;
+    --highlight:#F5D76E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Newsreader', Georgia, serif;
+    font-size:18px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(180,140,80,0.06) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(14,77,79,0.05) 0, transparent 40%);
+    pointer-events:none;z-index:0;
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.4;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ========== HEADER ========== */
+  .masthead{
+    position:relative;z-index:2;
+    border-bottom:1px solid var(--rule);
+    padding:1rem 2rem;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono', monospace;font-size:0.75rem;
+    letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-soft);
+    background:rgba(245,239,228,0.85);
+    backdrop-filter:blur(6px);
+    position:sticky;top:0;
+  }
+  .masthead .vol{color:var(--terra);font-weight:600}
+
+  /* ========== HERO ========== */
+  .hero{
+    position:relative;z-index:2;
+    padding:5rem 2rem 4rem;
+    max-width:1280px;margin:0 auto;
+    border-bottom:1px solid var(--rule);
+  }
+  .hero .chapter-mark{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;letter-spacing:0.3em;
+    color:var(--terra);text-transform:uppercase;
+    margin-bottom:2rem;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .hero .chapter-mark::before, .hero .chapter-mark::after{
+    content:"";flex:1;height:1px;background:var(--rule);max-width:80px;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-size:clamp(3rem, 8vw, 7.5rem);
+    line-height:0.92;
+    letter-spacing:-0.04em;
+    color:var(--teal-deep);
+    font-variation-settings:"opsz" 144, "SOFT" 50;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--terra);
+    font-weight:400;
+    font-variation-settings:"opsz" 144, "SOFT" 100;
+  }
+  .hero h1 .amp{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--gold);
+    font-weight:300;
+    margin:0 0.1em;
+  }
+  .hero-meta{
+    display:grid;grid-template-columns:2fr 1fr;gap:3rem;
+    margin-top:3rem;align-items:end;
+  }
+  .hero-meta .lede{
+    font-size:1.25rem;line-height:1.5;color:var(--ink-soft);
+    max-width:55ch;
+  }
+  .hero-meta .lede::first-letter{
+    font-family:'Fraunces', serif;
+    font-size:3.5rem;line-height:1;
+    float:left;margin:0.2rem 0.5rem -0.4rem 0;
+    color:var(--terra);font-weight:500;
+  }
+  .objectives-card{
+    background:var(--teal-deep);color:var(--paper);
+    padding:1.75rem;
+    font-family:'JetBrains Mono', monospace;font-size:0.7rem;
+    letter-spacing:0.1em;line-height:1.8;
+  }
+  .objectives-card .label{
+    color:var(--gold);text-transform:uppercase;
+    font-weight:600;margin-bottom:1rem;display:block;
+    font-size:0.65rem;letter-spacing:0.25em;
+  }
+  .objectives-card ul{list-style:none}
+  .objectives-card li{padding-left:1rem;position:relative;margin-bottom:0.5rem}
+  .objectives-card li::before{
+    content:"→";position:absolute;left:0;color:var(--terra-soft);
+  }
+
+  /* ========== NAV TABS ========== */
+  .nav-tabs{
+    position:sticky;top:48px;z-index:5;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+    padding:0 2rem;
+    display:flex;gap:0;
+    overflow-x:auto;
+    backdrop-filter:blur(8px);
+  }
+  .nav-tabs button{
+    background:none;border:none;
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;font-weight:400;
+    padding:1.25rem 1.75rem;
+    cursor:pointer;
+    color:var(--ink-soft);
+    border-bottom:2px solid transparent;
+    transition:all 0.3s;
+    white-space:nowrap;
+    letter-spacing:-0.01em;
+  }
+  .nav-tabs button:hover{color:var(--terra)}
+  .nav-tabs button.active{
+    color:var(--teal-deep);
+    border-bottom-color:var(--terra);
+    font-style:italic;
+  }
+  .nav-tabs button .num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;color:var(--gold);
+    margin-right:0.5rem;font-style:normal;
+  }
+
+  /* ========== SECTIONS ========== */
+  section{
+    position:relative;z-index:2;
+    padding:5rem 2rem;
+    max-width:1280px;margin:0 auto;
+  }
+  .section-mark{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;letter-spacing:0.3em;
+    color:var(--terra);text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-size:clamp(2.5rem, 5vw, 4rem);
+    font-weight:300;line-height:1;letter-spacing:-0.03em;
+    color:var(--teal-deep);
+    margin-bottom:1.5rem;
+    font-variation-settings:"opsz" 144;
+  }
+  .section-title em{color:var(--terra);font-style:italic}
+  .section-subtitle{
+    font-size:1.15rem;color:var(--ink-soft);
+    max-width:65ch;margin-bottom:3rem;
+  }
+
+  /* ========== MODEL DISPLAY ========== */
+  .model-tabs{
+    display:flex;gap:0;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:2.5rem;
+  }
+  .model-tab{
+    background:none;border:none;
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    padding:1rem 1.5rem;cursor:pointer;
+    color:var(--ink-soft);
+    border-bottom:4px solid transparent;
+    margin-bottom:-2px;
+    transition:all 0.25s;
+  }
+  .model-tab.active{
+    color:var(--teal-deep);
+    border-bottom-color:var(--terra);
+    font-weight:600;
+  }
+  .model-panel{display:none}
+  .model-panel.active{display:block;animation:fadeIn 0.5s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .model-document{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:3rem;
+    align-items:start;
+  }
+  .document{
+    background:#FBF7EF;
+    padding:3.5rem 3rem;
+    box-shadow:
+      0 1px 0 rgba(27,20,16,0.08),
+      0 20px 50px -20px rgba(27,20,16,0.18),
+      0 0 0 1px var(--rule);
+    position:relative;
+  }
+  .document::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:8px;
+    background:repeating-linear-gradient(
+      90deg,
+      var(--teal-deep) 0 12px,
+      var(--terra) 12px 16px,
+      var(--teal-deep) 16px 28px
+    );
+  }
+  .doc-title{
+    font-family:'Fraunces', serif;
+    font-size:1.85rem;font-weight:600;
+    text-align:center;
+    margin-bottom:2rem;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .doc-body{
+    font-family:'Newsreader', Georgia, serif;
+    font-size:1.02rem;line-height:1.85;
+    color:var(--ink);
+    text-indent:2.5em;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .doc-body .sentence{
+    cursor:pointer;
+    transition:background 0.2s;
+    border-radius:2px;
+    padding:1px 2px;
+    margin:0 -2px;
+  }
+  .doc-body .sentence:hover{background:rgba(245,215,110,0.4)}
+  .doc-body .sentence.topic{background:rgba(14,77,79,0.12);font-weight:500}
+  .doc-body .sentence.point{background:rgba(194,73,20,0.12)}
+  .doc-body .sentence.conclusion{background:rgba(181,136,64,0.18);font-style:italic}
+  .doc-body .sn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65em;color:var(--terra);
+    font-weight:600;vertical-align:super;
+    margin-right:0.15em;
+  }
+
+  .doc-controls{
+    position:sticky;top:140px;
+    display:flex;flex-direction:column;gap:0.75rem;
+  }
+  .control-card{
+    background:var(--paper-deep);
+    padding:1.5rem;
+    border-left:3px solid var(--rule);
+  }
+  .control-card .ck-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;letter-spacing:0.2em;
+    color:var(--ink-soft);text-transform:uppercase;
+    margin-bottom:0.75rem;display:block;
+  }
+  .control-card h4{
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;color:var(--teal-deep);
+    margin-bottom:0.5rem;font-weight:600;
+  }
+  .control-card p{font-size:0.9rem;color:var(--ink-soft);line-height:1.5}
+  .toggle-row{
+    display:flex;flex-direction:column;gap:0.5rem;
+  }
+  .toggle-btn{
+    text-align:left;
+    background:transparent;
+    border:1px solid var(--rule);
+    padding:0.7rem 0.9rem;cursor:pointer;
+    font-family:inherit;font-size:0.88rem;
+    color:var(--ink);
+    transition:all 0.2s;
+    display:flex;align-items:center;gap:0.65rem;
+  }
+  .toggle-btn .swatch{
+    width:12px;height:12px;flex-shrink:0;
+    border-radius:2px;
+  }
+  .toggle-btn:hover{background:#fff;border-color:var(--ink)}
+  .toggle-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .toggle-btn.on .swatch{box-shadow:0 0 0 2px var(--paper)}
+
+  /* ========== VOCABULARY ========== */
+  .vocab-grid{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;
+    margin-bottom:3rem;
+  }
+  .vocab-explain{
+    padding:2rem;
+    background:var(--teal-deep);color:var(--paper);
+    position:relative;
+  }
+  .vocab-explain::after{
+    content:"≠";
+    position:absolute;
+    top:1rem;right:1.5rem;
+    font-family:'Fraunces', serif;
+    font-size:5rem;color:var(--gold);
+    font-weight:200;line-height:1;opacity:0.6;
+  }
+  .vocab-explain h3{
+    font-family:'Fraunces', serif;
+    font-size:1.75rem;font-weight:400;font-style:italic;
+    margin-bottom:1rem;
+  }
+  .vocab-explain p{font-size:1rem;line-height:1.65;color:#E8DFC9}
+  .vocab-tip{
+    margin-top:1.5rem;padding-top:1.25rem;
+    border-top:1px solid rgba(245,239,228,0.2);
+    font-size:0.85rem;color:var(--gold);
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.05em;
+  }
+
+  .antonym-pairs{
+    display:grid;gap:0.75rem;
+  }
+  .pair{
+    display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:1rem;
+    padding:1rem 1.25rem;
+    background:#FBF7EF;
+    border:1px solid var(--rule);
+    transition:all 0.3s;
+  }
+  .pair:hover{border-color:var(--terra);transform:translateX(4px)}
+  .pair .word{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;font-weight:500;
+    color:var(--teal-deep);
+  }
+  .pair .word.r{text-align:right;color:var(--terra)}
+  .pair .ne{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;font-style:italic;
+    color:var(--gold);font-weight:300;
+  }
+
+  .matching-game{
+    background:#FBF7EF;
+    padding:2.5rem;
+    border:1px solid var(--rule);
+    margin-top:2rem;
+  }
+  .game-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:2rem;flex-wrap:wrap;gap:1rem;
+  }
+  .game-header h3{
+    font-family:'Fraunces', serif;
+    font-size:1.6rem;font-weight:400;
+    color:var(--teal-deep);
+  }
+  .game-header h3 em{color:var(--terra);font-style:italic}
+  .score-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    background:var(--ink);color:var(--paper);
+    padding:0.5rem 1rem;
+    letter-spacing:0.1em;
+  }
+  .score-pill .num{color:var(--gold);font-weight:600}
+  .game-board{
+    display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  }
+  .col-head{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:1rem;padding-bottom:0.5rem;
+    border-bottom:1px solid var(--rule);
+  }
+  .word-list{display:flex;flex-direction:column;gap:0.5rem}
+  .word-tile{
+    padding:0.85rem 1.1rem;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    cursor:pointer;
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    transition:all 0.25s;
+    user-select:none;
+    position:relative;
+  }
+  .word-tile:hover{border-color:var(--ink);background:#fff}
+  .word-tile.selected{
+    background:var(--teal-deep);color:var(--paper);
+    border-color:var(--teal-deep);
+  }
+  .word-tile.matched{
+    background:var(--paper-deep);
+    color:var(--ink-soft);
+    border-color:var(--paper-deep);
+    cursor:default;
+    text-decoration:line-through;
+    opacity:0.6;
+  }
+  .word-tile.wrong{
+    animation:shake 0.4s;
+    border-color:var(--terra);
+    background:rgba(194,73,20,0.1);
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }
+  .word-tile.right-flash{
+    animation:flash 0.5s;
+  }
+  @keyframes flash{
+    0%{background:rgba(14,77,79,0.3)}
+    100%{background:var(--paper-deep)}
+  }
+  .reset-btn{
+    background:none;border:1px solid var(--ink);
+    padding:0.6rem 1.2rem;cursor:pointer;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;letter-spacing:0.1em;
+    text-transform:uppercase;
+    transition:all 0.2s;
+  }
+  .reset-btn:hover{background:var(--ink);color:var(--paper)}
+
+  /* ========== ORGANIZATION ========== */
+  .org-toggle-row{
+    display:flex;background:var(--ink);
+    padding:6px;gap:6px;
+    margin-bottom:2.5rem;
+    width:fit-content;
+    margin-left:auto;margin-right:auto;
+  }
+  .org-toggle-row button{
+    background:transparent;color:var(--paper);
+    border:none;padding:0.85rem 2.25rem;
+    font-family:'Fraunces', serif;font-size:1.1rem;
+    cursor:pointer;transition:all 0.3s;
+    letter-spacing:-0.01em;
+  }
+  .org-toggle-row button.active{
+    background:var(--terra);color:#fff;
+    font-weight:600;
+  }
+
+  .org-display{
+    display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;
+    align-items:start;
+  }
+  .org-explain{
+    position:sticky;top:140px;
+  }
+  .org-explain h3{
+    font-family:'Fraunces', serif;
+    font-size:2.5rem;font-weight:300;font-style:italic;
+    line-height:1;color:var(--teal-deep);
+    margin-bottom:1rem;
+  }
+  .org-explain h3 .num{
+    font-family:'Fraunces', serif;
+    font-size:5rem;font-style:normal;
+    color:var(--terra);font-weight:200;
+    display:block;margin-bottom:0.5rem;
+    line-height:0.9;
+  }
+  .org-explain p{
+    font-size:1.05rem;color:var(--ink-soft);
+    line-height:1.65;margin-bottom:1rem;
+  }
+  .org-explain .quote{
+    font-family:'Fraunces', serif;
+    font-size:1.2rem;font-style:italic;
+    color:var(--terra);
+    border-left:3px solid var(--terra);
+    padding-left:1.25rem;margin-top:1.5rem;
+    line-height:1.4;
+  }
+
+  .outline-card{
+    background:#FBF7EF;
+    padding:2.5rem;
+    border:1px solid var(--rule);
+    box-shadow:0 10px 40px -15px rgba(27,20,16,0.15);
+  }
+  .outline-card .out-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;font-size:1.3rem;
+    text-align:center;margin-bottom:0.5rem;
+  }
+  .outline-card .out-tag{
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;letter-spacing:0.2em;
+    color:var(--terra);text-transform:uppercase;
+    margin-bottom:2rem;
+  }
+  .out-section{margin-bottom:1.5rem}
+  .out-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;letter-spacing:0.2em;
+    color:var(--ink-soft);text-transform:uppercase;
+    margin-bottom:0.5rem;
+  }
+  .out-content{
+    padding:1rem 1.25rem;
+    background:rgba(14,77,79,0.06);
+    border-left:3px solid var(--teal);
+    font-size:0.98rem;line-height:1.55;
+  }
+  .out-content.point{border-left-color:var(--terra);background:rgba(194,73,20,0.06)}
+  .out-content.detail{
+    background:rgba(245,239,228,0.5);
+    border-left-color:var(--rule);
+    font-size:0.92rem;
+    margin-left:1.5rem;margin-top:0.4rem;
+    padding:0.6rem 1rem;
+    color:var(--ink-soft);
+  }
+  .out-content.detail .pill{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.6rem;
+    background:var(--ink);color:var(--paper);
+    padding:0.15rem 0.5rem;border-radius:2px;
+    letter-spacing:0.1em;margin-right:0.5rem;
+  }
+  .out-content.detail .pill.diff{background:var(--terra)}
+  .out-content.detail .pill.sim{background:var(--teal)}
+  .out-content.conclusion{
+    border-left-color:var(--gold);
+    background:rgba(181,136,64,0.08);
+    font-style:italic;
+  }
+
+  /* ========== TOPIC SENTENCE TYPES ========== */
+  .ts-types{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+    margin-top:2rem;
+  }
+  .ts-card{
+    background:#FBF7EF;
+    border:1px solid var(--rule);
+    padding:1.75rem;
+    transition:all 0.3s;
+  }
+  .ts-card:hover{
+    border-color:var(--terra);
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px -15px rgba(194,73,20,0.3);
+  }
+  .ts-card .ts-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;letter-spacing:0.2em;
+    color:var(--terra);text-transform:uppercase;
+    margin-bottom:0.75rem;
+  }
+  .ts-card .ts-text{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;line-height:1.5;
+    color:var(--ink);font-style:italic;
+  }
+
+  /* ========== QUIZ ========== */
+  .quiz-block{
+    background:var(--teal-deep);
+    color:var(--paper);
+    padding:3rem;
+    margin-top:3rem;
+    position:relative;overflow:hidden;
+  }
+  .quiz-block::before{
+    content:"?";
+    position:absolute;
+    top:-2rem;right:-1rem;
+    font-family:'Fraunces', serif;
+    font-size:18rem;line-height:1;
+    color:var(--terra);opacity:0.15;font-weight:700;
+  }
+  .quiz-block .q-mark{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;letter-spacing:0.3em;
+    color:var(--gold);text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  .quiz-block h3{
+    font-family:'Fraunces', serif;
+    font-size:2rem;font-weight:300;
+    margin-bottom:0.5rem;line-height:1.1;
+    position:relative;z-index:2;
+  }
+  .quiz-block h3 em{color:var(--terra-soft);font-style:italic}
+  .quiz-prompt{
+    font-size:0.95rem;color:#D9CFB8;
+    margin-bottom:2rem;position:relative;z-index:2;
+  }
+  .quiz-passage{
+    background:#FBF7EF;color:var(--ink);
+    padding:2rem;
+    margin-bottom:2rem;
+    line-height:1.7;font-size:0.98rem;
+    position:relative;z-index:2;
+    text-indent:2em;
+  }
+  .quiz-options{
+    display:flex;flex-direction:column;gap:0.6rem;
+    position:relative;z-index:2;
+  }
+  .quiz-option{
+    background:rgba(245,239,228,0.08);
+    border:1px solid rgba(245,239,228,0.2);
+    color:var(--paper);
+    padding:1rem 1.25rem;
+    text-align:left;cursor:pointer;
+    font-family:inherit;font-size:0.95rem;
+    transition:all 0.2s;
+    display:flex;gap:1rem;align-items:flex-start;
+  }
+  .quiz-option:hover{
+    background:rgba(245,239,228,0.15);
+    border-color:var(--gold);
+  }
+  .quiz-option .letter{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;color:var(--gold);
+    flex-shrink:0;
+  }
+  .quiz-option.correct{
+    background:rgba(94,140,87,0.3);
+    border-color:#7FB069;
+  }
+  .quiz-option.correct .letter{color:#7FB069}
+  .quiz-option.wrong{
+    background:rgba(194,73,20,0.25);
+    border-color:var(--terra);
+  }
+  .quiz-feedback{
+    margin-top:1.5rem;padding:1rem 1.25rem;
+    background:rgba(245,215,110,0.15);
+    border-left:3px solid var(--gold);
+    color:#F5EFE4;font-size:0.95rem;
+    line-height:1.55;
+    display:none;
+    position:relative;z-index:2;
+  }
+  .quiz-feedback.show{display:block;animation:fadeIn 0.4s}
+  .quiz-feedback strong{color:var(--gold)}
+
+  /* ========== CONCLUDING SENTENCES ========== */
+  .conc-types{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;
+  }
+  .conc-card{
+    border:1px dashed var(--terra);
+    padding:1.5rem;
+    background:rgba(194,73,20,0.03);
+  }
+  .conc-card .conc-num{
+    font-family:'Fraunces', serif;
+    font-size:2.5rem;font-weight:200;
+    color:var(--terra);line-height:1;
+    margin-bottom:0.5rem;
+  }
+  .conc-card h4{
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;color:var(--teal-deep);
+    margin-bottom:0.5rem;
+  }
+  .conc-card p{font-size:0.9rem;color:var(--ink-soft)}
+
+  /* ========== FOOTER ========== */
+  .footer{
+    position:relative;z-index:2;
+    background:var(--ink);
+    color:var(--paper);
+    padding:3rem 2rem;
+    margin-top:4rem;
+  }
+  .footer-inner{
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1fr auto;
+    gap:2rem;align-items:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .footer .col-r{text-align:right;color:var(--gold)}
+
+  /* ========== RESPONSIVE ========== */
+  @media(max-width:900px){
+    .hero-meta,.model-document,.vocab-grid,.org-display,.ts-types,.conc-types{
+      grid-template-columns:1fr;
+    }
+    .ts-types,.conc-types{grid-template-columns:1fr 1fr}
+    .doc-controls,.org-explain{position:static}
+    .nav-tabs{padding:0 1rem}
+    .nav-tabs button{padding:1rem 1rem;font-size:1rem}
+    section{padding:3rem 1.25rem}
+    .hero{padding:3rem 1.25rem 2rem}
+    .document{padding:2rem 1.5rem}
+    .game-board{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="masthead">
+  <div><span class="vol">EFL · ACADEMIC WRITING</span> &nbsp;·&nbsp; CHAPTER VIII</div>
+  <div>FOLIO 171–190</div>
+</header>
+
+<div class="hero">
+  <div class="chapter-mark">Chapter Eight · Anno 2026</div>
+  <h1>Comparison<br><span class="amp">&amp;</span><em>Contrast</em><br>Paragraphs</h1>
+  <div class="hero-meta">
+    <p class="lede">To analyze similarities and differences is to think clearly. Whether comparing two world leaders in political science, two characters in literature, or two products at the market, the comparison-contrast paragraph is the academic instrument that lets us see one thing through the lens of another — and reveals what each truly is.</p>
+    <div class="objectives-card">
+      <span class="label">Chapter Objectives</span>
+      <ul>
+        <li>Identify similarities and differences</li>
+        <li>Organize comparison and contrast paragraphs</li>
+        <li>Write supporting sentences with depth</li>
+        <li>Use transition signals correctly</li>
+        <li>Revise and edit comparison paragraphs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="active" data-target="models"><span class="num">I.</span>Writing Models</button>
+  <button data-target="org"><span class="num">II.</span>Organization</button>
+  <button data-target="topic"><span class="num">III.</span>Topic Sentences</button>
+  <button data-target="conc"><span class="num">IV.</span>Concluding Sentences</button>
+  <button data-target="vocab"><span class="num">V.</span>Vocabulary · Antonyms</button>
+</nav>
+
+<!-- ========================================================== MODELS -->
+<section id="models">
+  <div class="section-mark">§ I · Analyzing the Model</div>
+  <h2 class="section-title">Two paragraphs, <em>two methods.</em></h2>
+  <p class="section-subtitle">Read carefully. Each writer takes a different approach: one threads similarities and differences side-by-side; the other groups them into blocks. Click any sentence in the model to see how it functions in the paragraph.</p>
+
+  <div class="model-tabs">
+    <button class="model-tab active" data-model="m1">Model 1 · Education in the 21st Century</button>
+    <button class="model-tab" data-model="m2">Model 2 · Two Varieties of English</button>
+  </div>
+
+  <!-- Model 1 -->
+  <div class="model-panel active" id="m1">
+    <div class="model-document">
+      <article class="document">
+        <h3 class="doc-title">Changes in Education for the 21st Century</h3>
+        <p class="doc-body" id="m1-body">
+          <span class="sentence" data-role="topic"><span class="sn">1</span>To understand 21st century education, let's examine the similarities and differences between the schools of 50 years ago and the schools of today.</span>
+          <span class="sentence" data-role="point"><span class="sn">2</span>First, we should look at what students studied then and now.</span>
+          <span class="sentence"><span class="sn">3</span>In the mid-20th century, students studied the basics — reading, writing, math, and science.</span>
+          <span class="sentence"><span class="sn">4</span>In the 21st century, students continue to study these traditional academic subjects.</span>
+          <span class="sentence"><span class="sn">5</span>However, in addition, they learn a wide array of computer skills and "the 4Cs" — critical thinking, communication, collaboration, and creativity.</span>
+          <span class="sentence" data-role="point"><span class="sn">6</span>Next, let's examine similarities and differences in past and current methods of teaching and learning.</span>
+          <span class="sentence"><span class="sn">7</span>In the past, students obtained knowledge mostly from teachers and required textbooks.</span>
+          <span class="sentence"><span class="sn">8</span>Today, they still learn through the guidance of teachers and by reading course texts, but the Web has become a major source of learning.</span>
+          <span class="sentence"><span class="sn">9</span>In addition to face-to-face courses, students often take classes and do research online.</span>
+          <span class="sentence"><span class="sn">10</span>Unlike students in the 20th century, today's students may also design their own self-directed topics of study based on their interests and real-world experiences.</span>
+          <span class="sentence" data-role="point"><span class="sn">11</span>Finally, we need to examine the purpose of education in the 1950s and 1960s in contrast to today.</span>
+          <span class="sentence"><span class="sn">12</span>In 20th century schools, one of the main goals was to help students obtain a highly paid job.</span>
+          <span class="sentence"><span class="sn">13</span>In the 21st century, the goal is the same.</span>
+          <span class="sentence"><span class="sn">14</span>However, 50 years ago, economies were local.</span>
+          <span class="sentence"><span class="sn">15</span>Schools educated workers who tended to stay in one place and remain with one employer for long periods of time, even for their entire work life.</span>
+          <span class="sentence"><span class="sn">16</span>In contrast, workers in the 21st century are part of a fast-paced global economy.</span>
+          <span class="sentence"><span class="sn">17</span>Employees need to be able to adapt quickly and move from job to job.</span>
+          <span class="sentence"><span class="sn">18</span>Therefore, schools must prepare students to be adaptable and continue learning throughout their careers.</span>
+          <span class="sentence" data-role="conclusion"><span class="sn">19</span>In summary, education in the 21st century is firmly rooted in the basics of traditional education from the 1950s and 1960s.</span>
+          <span class="sentence" data-role="conclusion"><span class="sn">20</span>However, modern education has expanded what students learn, how they learn it, and why.</span>
+        </p>
+      </article>
+      <aside class="doc-controls">
+        <div class="control-card">
+          <span class="ck-label">Highlight Tools</span>
+          <div class="toggle-row">
+            <button class="toggle-btn" data-highlight="topic"><span class="swatch" style="background:#0E4D4F"></span>Show topic sentence</button>
+            <button class="toggle-btn" data-highlight="point"><span class="swatch" style="background:#C24914"></span>Show main points (3)</button>
+            <button class="toggle-btn" data-highlight="conclusion"><span class="swatch" style="background:#B58840"></span>Show conclusion (2)</button>
+          </div>
+        </div>
+        <div class="control-card">
+          <h4>Method</h4>
+          <p><strong>Point-by-point organization.</strong> The writer presents three main points (subjects, methods, purpose) and discusses similarity and difference within each.</p>
+        </div>
+        <div class="control-card">
+          <h4>Key transition signals</h4>
+          <p style="font-family:'JetBrains Mono', monospace;font-size:0.75rem;line-height:1.9">First · Next · Finally<br>However · In contrast<br>Unlike · In addition · Therefore</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Model 2 -->
+  <div class="model-panel" id="m2">
+    <div class="model-document">
+      <article class="document">
+        <h3 class="doc-title">Two Varieties of English</h3>
+        <p class="doc-body">
+          <span class="sentence"><span class="sn">1</span>Both British English and American English are commonly taught in schools around the world.</span>
+          <span class="sentence" data-role="topic"><span class="sn">2</span>Although these two varieties of English are mutually understandable, there are quite a few differences between them.</span>
+          <span class="sentence" data-role="point"><span class="sn">3</span>One difference is spelling.</span>
+          <span class="sentence"><span class="sn">4</span>Some words are <em>spelt</em> one way in Great Britain but <em>spelled</em> another way in the United States.</span>
+          <span class="sentence"><span class="sn">5</span>A person goes to a British <em>theatre</em> but to an American <em>theater</em>.</span>
+          <span class="sentence"><span class="sn">6</span>British students <em>theorise, analyse,</em> and <em>socialise,</em> whereas American students <em>theorize, analyze,</em> and <em>socialize</em>.</span>
+          <span class="sentence" data-role="point"><span class="sn">7</span>A second area of difference is vocabulary.</span>
+          <span class="sentence"><span class="sn">8</span>For example, the word <em>college</em> names two very different types of schools in Great Britain and the United States — pre-university level in Great Britain and university level in the United States.</span>
+          <span class="sentence"><span class="sn">9</span>In addition, British university students live in <em>halls</em> on campus and in <em>flats</em> off campus, but American students live in <em>dormitories</em> on campus and in <em>apartments</em> off campus.</span>
+          <span class="sentence" data-role="point"><span class="sn">10</span>Finally, just as there are differences in spelling and vocabulary, there are many differences in pronunciation.</span>
+          <span class="sentence"><span class="sn">11</span>In Great Britain, the letter <em>a</em> in the words <em>path, laugh, aunt, plant,</em> is pronounced like the /a/ sound in <em>father</em>.</span>
+          <span class="sentence"><span class="sn">12</span>In the United States, in contrast, the letter <em>a</em> in the same words is pronounced like the /a/ sound in <em>cat</em>.</span>
+          <span class="sentence" data-role="conclusion"><span class="sn">13</span>All in all, students of English will notice the differences between the language used in Britain and in the United States, yet they are still learning the same language.</span>
+        </p>
+      </article>
+      <aside class="doc-controls">
+        <div class="control-card">
+          <span class="ck-label">Highlight Tools</span>
+          <div class="toggle-row">
+            <button class="toggle-btn" data-highlight="topic" data-target="m2"><span class="swatch" style="background:#0E4D4F"></span>Show topic sentence</button>
+            <button class="toggle-btn" data-highlight="point" data-target="m2"><span class="swatch" style="background:#C24914"></span>Show main points (3)</button>
+            <button class="toggle-btn" data-highlight="conclusion" data-target="m2"><span class="swatch" style="background:#B58840"></span>Show conclusion (1)</button>
+          </div>
+        </div>
+        <div class="control-card">
+          <h4>Method</h4>
+          <p><strong>Mostly contrast.</strong> Sentence 1 acknowledges similarity; sentences 2-13 develop three areas of difference: spelling, vocabulary, pronunciation.</p>
+        </div>
+        <div class="control-card">
+          <h4>Key transition signals</h4>
+          <p style="font-family:'JetBrains Mono', monospace;font-size:0.75rem;line-height:1.9">Although · One · A second · Finally<br>Whereas · In contrast · But<br>Just as · Yet · All in all</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== ORGANIZATION -->
+<section id="org">
+  <div class="section-mark">§ II · Organization</div>
+  <h2 class="section-title">Two ways to <em>arrange</em> your support.</h2>
+  <p class="section-subtitle">A comparison-contrast paragraph can be organized in two ways. Both work — choose the one that best fits your topic and your purpose.</p>
+
+  <div class="org-toggle-row">
+    <button class="active" data-org="ppoint">Point-by-Point</button>
+    <button data-org="block">Block</button>
+  </div>
+
+  <div class="org-display" id="org-display">
+    <!-- Point-by-Point -->
+    <div class="org-explain" id="exp-ppoint">
+      <h3><span class="num">01.</span><em>Point-by-Point</em></h3>
+      <p>You move <strong>through one main point at a time</strong>, presenting both subjects within each point. Similarities and differences appear together, threaded back and forth like a conversation.</p>
+      <p>This method is excellent when the comparison itself is the point — when readers need to see two subjects evaluated against each other for every criterion.</p>
+      <p class="quote">"Look at what students studied then and now…"</p>
+    </div>
+    <div class="org-explain" id="exp-block" style="display:none">
+      <h3><span class="num">02.</span><em>Block Method</em></h3>
+      <p>You group <strong>all similarities in one block</strong> and <strong>all differences in another</strong>. The reader sees the whole picture of one side, then the whole of the other.</p>
+      <p>This method works well when each block tells its own story — when the differences are dramatic enough to deserve sustained attention.</p>
+      <p class="quote">"…there are clear similarities… However, there are significant differences…"</p>
+    </div>
+
+    <div class="outline-card">
+      <div class="out-title">Changes in Education for the 21st Century</div>
+      <div class="out-tag" id="org-tag">Outline · Point-by-Point</div>
+
+      <div class="out-section">
+        <div class="out-label">Topic Sentence</div>
+        <div class="out-content">To understand 21st century education, let's examine the similarities and differences between the schools of 50 years ago and the schools of today.</div>
+      </div>
+
+      <!-- Point-by-Point outline -->
+      <div id="ol-ppoint">
+        <div class="out-section">
+          <div class="out-label">A · Main Point (Subtopic)</div>
+          <div class="out-content point">Look at what students studied then and now.</div>
+          <div class="out-content detail"><span class="pill sim">SIM</span>Basics — reading, writing, math, science (50 years ago and today)</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Computer skills and the 4Cs (21st century)</div>
+        </div>
+        <div class="out-section">
+          <div class="out-label">B · Main Point (Subtopic)</div>
+          <div class="out-content point">Examine similarities and differences in past and current methods of teaching and learning.</div>
+          <div class="out-content detail"><span class="pill sim">SIM</span>Knowledge from teachers and textbooks (50 years ago and today)</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Online classes and online research (21st century)</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Student-directed topics of study (21st century)</div>
+        </div>
+        <div class="out-section">
+          <div class="out-label">C · Main Point (Subtopic)</div>
+          <div class="out-content point">Examine the purpose of education in the 1950s/1960s in contrast to today.</div>
+          <div class="out-content detail"><span class="pill sim">SIM</span>Goal of getting a highly paid job (then and today)</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Local economies in the 20th century (workers stayed) vs. global economies in the 21st century (workers must adapt and move)</div>
+        </div>
+      </div>
+
+      <!-- Block outline -->
+      <div id="ol-block" style="display:none">
+        <div class="out-section">
+          <div class="out-label">A · Main Point — Similarities</div>
+          <div class="out-content point">There are clear similarities between 20th and 21st century schools.</div>
+          <div class="out-content detail"><span class="pill sim">SIM</span>Basics — reading, writing, math, and science</div>
+          <div class="out-content detail"><span class="pill sim">SIM</span>Knowledge from teachers and textbooks</div>
+          <div class="out-content detail"><span class="pill sim">SIM</span>Goal of getting a highly paid job</div>
+        </div>
+        <div class="out-section">
+          <div class="out-label">B · Main Point — Differences</div>
+          <div class="out-content point">However, there are significant differences that show how education has changed.</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Today: computer skills and the 4Cs in addition to the basics</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Today: online classes and online research</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Today: student-directed topics of study</div>
+          <div class="out-content detail"><span class="pill diff">DIFF</span>Job market: local economies (20th c.) vs. global economies (21st c.)</div>
+        </div>
+      </div>
+
+      <div class="out-section">
+        <div class="out-label">Concluding Sentences</div>
+        <div class="out-content conclusion">In summary, education in the 21st century is firmly rooted in the basics of traditional education from the 1950s and 1960s. However, modern education has expanded what students learn, how they learn it, and why.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== TOPIC SENTENCES -->
+<section id="topic">
+  <div class="section-mark">§ III · Topic Sentences</div>
+  <h2 class="section-title">A good topic sentence <em>names &amp; commits.</em></h2>
+  <p class="section-subtitle">In a comparison-contrast paragraph, the topic sentence does two jobs: it <strong>names the two subjects</strong> being compared, and it <strong>signals the controlling idea</strong> — whether the focus is on similarities, differences, or both.</p>
+
+  <div class="ts-types">
+    <div class="ts-card">
+      <div class="ts-label">Both · similarities &amp; differences</div>
+      <div class="ts-text">"To understand 21st century education, let's examine the similarities and differences between the schools of 50 years ago and the schools of today."</div>
+    </div>
+    <div class="ts-card">
+      <div class="ts-label">Differences only</div>
+      <div class="ts-text">"When students are applying to colleges, they should consider differences in class size, academic standards, and tuition."</div>
+    </div>
+    <div class="ts-card">
+      <div class="ts-label">Three differences (numbered)</div>
+      <div class="ts-text">"The Olympics of ancient Greece and the Olympics of today have three key differences."</div>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-block">
+    <div class="q-mark">Practice · Choose the topic sentence</div>
+    <h3>Which sentence best presents the <em>topic</em> and the <em>controlling idea?</em></h3>
+    <p class="quiz-prompt">Read the paragraph. Then click the topic sentence that fits in the blank.</p>
+
+    <div class="quiz-passage">
+      <strong>Starting Out.</strong> ______ One similarity between the first day at a new school and the first day at a new job is the feeling of nervousness and anxiety that comes from the unknown. Students have to find classrooms, the cafeteria, and other important places on campus… Likewise, new employees must become familiar with their surroundings… Another feeling that new students and employees usually have in common is the fear of failure… Finally, there is the feeling of being alone… In conclusion, the feelings of students on their first day at a new school and feelings of employees on their first day at a new job are remarkably similar.
+    </div>
+
+    <div class="quiz-options" id="q-options">
+      <button class="quiz-option" data-correct="false"><span class="letter">A.</span>There are similarities and differences between the first day at a new school and the first day at a new job.</button>
+      <button class="quiz-option" data-correct="false"><span class="letter">B.</span>There are three major differences between the first day at a new school and the first day at a new job.</button>
+      <button class="quiz-option" data-correct="true"><span class="letter">C.</span>There are similarities between the first day at a new school and the first day at a new job.</button>
+      <button class="quiz-option" data-correct="false"><span class="letter">D.</span>There are feelings of loneliness for students on their first day at a new school and for employees at a new job.</button>
+    </div>
+    <div class="quiz-feedback" id="q-feedback"></div>
+  </div>
+</section>
+
+<!-- ========================================================== CONCLUSION -->
+<section id="conc">
+  <div class="section-mark">§ IV · Concluding Sentences</div>
+  <h2 class="section-title">Three ways to <em>close</em> a paragraph.</h2>
+  <p class="section-subtitle">The conclusion of a comparison-contrast paragraph may take any of three forms. Each is correct; each says something slightly different about what the writer wants the reader to take away.</p>
+
+  <div class="conc-types">
+    <div class="conc-card">
+      <div class="conc-num">01</div>
+      <h4>Restate the topic</h4>
+      <p>Repeat the topic sentence in fresh words, reminding the reader of the comparison.</p>
+      <p style="margin-top:0.75rem;font-style:italic;color:var(--teal-deep)">"To sum up, the ancient Olympics and the modern Olympics differ in their purpose, participants, and events."</p>
+    </div>
+    <div class="conc-card">
+      <div class="conc-num">02</div>
+      <h4>Restate similarities &amp; differences</h4>
+      <p>Summarize the points covered, drawing them together into one final image.</p>
+      <p style="margin-top:0.75rem;font-style:italic;color:var(--teal-deep)">"In summary, education in the 21st century is firmly rooted in the basics of the 1950s. However, modern education has expanded what students learn, how, and why."</p>
+    </div>
+    <div class="conc-card">
+      <div class="conc-num">03</div>
+      <h4>Give an opinion or recommendation</h4>
+      <p>Take a position based on the comparison — tell the reader what to do or think.</p>
+      <p style="margin-top:0.75rem;font-style:italic;color:var(--teal-deep)">"In conclusion, after students weigh the differences in quality and cost, they may decide to choose a smaller, less expensive college that nevertheless has high academic standards."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== VOCABULARY -->
+<section id="vocab">
+  <div class="section-mark">§ V · Noticing Vocabulary</div>
+  <h2 class="section-title">The art of <em>antonyms.</em></h2>
+  <p class="section-subtitle">Comparison-contrast writing thrives on opposition. The right antonym sharpens meaning; the wrong one blurs it. <em>Past</em> may give you <em>current, present,</em> and <em>future</em> in a thesaurus — but only the first two fit a paragraph about education then and now.</p>
+
+  <div class="vocab-grid">
+    <div class="vocab-explain">
+      <h3>Words that mean <em>the opposite</em></h3>
+      <p>Antonyms are an essential vocabulary tool when you write comparison and contrast. Knowing them is also one of the fastest ways to expand your English. You can find antonyms in any dictionary or thesaurus — generally listed directly below the synonyms of a word.</p>
+      <p style="margin-top:1rem">But beware: a thesaurus may list several antonyms for one word, and not all will fit your meaning. Always choose the antonym that matches your context.</p>
+      <div class="vocab-tip">⚠ TIP — Always check the antonym fits your meaning</div>
+    </div>
+    <div>
+      <div class="col-head">From the model on page 172</div>
+      <div class="antonym-pairs">
+        <div class="pair"><span class="word">similarities</span><span class="ne">≠</span><span class="word r">differences</span></div>
+        <div class="pair"><span class="word">then</span><span class="ne">≠</span><span class="word r">now</span></div>
+        <div class="pair"><span class="word">past</span><span class="ne">≠</span><span class="word r">current</span></div>
+        <div class="pair"><span class="word">local</span><span class="ne">≠</span><span class="word r">global</span></div>
+        <div class="pair"><span class="word">traditional</span><span class="ne">≠</span><span class="word r">modern</span></div>
+        <div class="pair"><span class="word">remain</span><span class="ne">≠</span><span class="word r">move</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="matching-game">
+    <div class="game-header">
+      <h3>Practice · <em>match the antonyms</em></h3>
+      <div>
+        <span class="score-pill">MATCHED <span class="num" id="score">0</span> / 7</span>
+        &nbsp;
+        <button class="reset-btn" id="reset-game">Reset</button>
+      </div>
+    </div>
+    <p style="margin-bottom:1.5rem;font-size:0.95rem;color:var(--ink-soft)">Click a word in <strong style="color:var(--teal-deep)">Column A</strong>, then click its antonym in <strong style="color:var(--terra)">Column B</strong>. A wrong match shakes; a right match locks in.</p>
+    <div class="game-board">
+      <div>
+        <div class="col-head">Column A</div>
+        <div class="word-list" id="col-a">
+          <div class="word-tile" data-word="wide" data-pair="narrow">wide</div>
+          <div class="word-tile" data-word="mostly" data-pair="seldom">mostly</div>
+          <div class="word-tile" data-word="required" data-pair="optional">required</div>
+          <div class="word-tile" data-word="interest" data-pair="boredom">interest</div>
+          <div class="word-tile" data-word="local" data-pair="global">local</div>
+          <div class="word-tile" data-word="remain" data-pair="move">remain</div>
+          <div class="word-tile" data-word="traditional" data-pair="modern">traditional</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-head">Column B</div>
+        <div class="word-list" id="col-b">
+          <div class="word-tile" data-word="move">move</div>
+          <div class="word-tile" data-word="boredom">boredom</div>
+          <div class="word-tile" data-word="global">global</div>
+          <div class="word-tile" data-word="modern">modern</div>
+          <div class="word-tile" data-word="optional">optional</div>
+          <div class="word-tile" data-word="seldom">seldom</div>
+          <div class="word-tile" data-word="narrow">narrow</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>Comparison &amp; Contrast Paragraphs · Chapter 8 · Interactive Edition</div>
+    <div class="col-r">EFL Academic Writing · 2026</div>
+  </div>
+</footer>
+
+<script>
+/* ============== TAB NAVIGATION ============== */
+document.querySelectorAll('.nav-tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const tgt=document.getElementById(btn.dataset.target);
+    if(tgt) tgt.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Update active tab on scroll
+const sections=document.querySelectorAll('section[id]');
+const navBtns=document.querySelectorAll('.nav-tabs button');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{
+    const top=s.getBoundingClientRect().top;
+    if(top<200) cur=s.id;
+  });
+  navBtns.forEach(b=>{
+    b.classList.toggle('active',b.dataset.target===cur);
+  });
+});
+
+/* ============== MODEL TAB SWITCHING ============== */
+document.querySelectorAll('.model-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.model-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.model-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.model).classList.add('active');
+  });
+});
+
+/* ============== HIGHLIGHT TOGGLES ============== */
+document.querySelectorAll('.toggle-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const role=btn.dataset.highlight;
+    btn.classList.toggle('on');
+    const panel=btn.closest('.model-panel');
+    panel.querySelectorAll('.sentence').forEach(s=>{
+      if(s.dataset.role===role){
+        s.classList.toggle(role,btn.classList.contains('on'));
+      }
+    });
+  });
+});
+
+// Click sentence to identify its role
+document.querySelectorAll('.sentence').forEach(s=>{
+  s.addEventListener('click',()=>{
+    const role=s.dataset.role;
+    if(!role){
+      // flash to indicate it's a supporting detail
+      s.style.background='rgba(245,215,110,0.7)';
+      setTimeout(()=>{s.style.background=''},400);
+      return;
+    }
+    s.classList.toggle(role);
+  });
+});
+
+/* ============== ANTONYM MATCHING GAME ============== */
+let selectedA=null;
+let matched=0;
+const scoreEl=document.getElementById('score');
+
+document.getElementById('col-a').addEventListener('click',e=>{
+  const tile=e.target.closest('.word-tile');
+  if(!tile||tile.classList.contains('matched')) return;
+  document.querySelectorAll('#col-a .word-tile').forEach(t=>t.classList.remove('selected'));
+  tile.classList.add('selected');
+  selectedA=tile;
+});
+
+document.getElementById('col-b').addEventListener('click',e=>{
+  const tile=e.target.closest('.word-tile');
+  if(!tile||tile.classList.contains('matched')||!selectedA) return;
+  if(tile.dataset.word===selectedA.dataset.pair){
+    selectedA.classList.add('matched','right-flash');
+    tile.classList.add('matched','right-flash');
+    selectedA.classList.remove('selected');
+    matched++;
+    scoreEl.textContent=matched;
+    selectedA=null;
+    if(matched===7){
+      setTimeout(()=>{
+        scoreEl.style.color='#7FB069';
+        scoreEl.textContent='✓ ALL';
+      },300);
+    }
+  }else{
+    tile.classList.add('wrong');
+    selectedA.classList.add('wrong');
+    setTimeout(()=>{
+      tile.classList.remove('wrong');
+      if(selectedA) selectedA.classList.remove('wrong','selected');
+      selectedA=null;
+    },500);
+  }
+});
+
+document.getElementById('reset-game').addEventListener('click',()=>{
+  document.querySelectorAll('.word-tile').forEach(t=>{
+    t.classList.remove('matched','selected','wrong','right-flash');
+  });
+  matched=0;
+  selectedA=null;
+  scoreEl.textContent='0';
+  scoreEl.style.color='';
+});
+
+/* ============== ORGANIZATION TOGGLE ============== */
+document.querySelectorAll('.org-toggle-row button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.org-toggle-row button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const o=btn.dataset.org;
+    document.getElementById('exp-ppoint').style.display=(o==='ppoint')?'block':'none';
+    document.getElementById('exp-block').style.display=(o==='block')?'block':'none';
+    document.getElementById('ol-ppoint').style.display=(o==='ppoint')?'block':'none';
+    document.getElementById('ol-block').style.display=(o==='block')?'block':'none';
+    document.getElementById('org-tag').textContent=
+      (o==='ppoint')?'Outline · Point-by-Point':'Outline · Block Method';
+  });
+});
+
+/* ============== TOPIC SENTENCE QUIZ ============== */
+const fb=document.getElementById('q-feedback');
+const fbMessages={
+  'A':{ok:false,msg:'<strong>Not quite.</strong> The paragraph discusses only similarities, never differences. A topic sentence should match what the paragraph actually does.'},
+  'B':{ok:false,msg:'<strong>Not quite.</strong> The paragraph never names "three differences" — it presents three <em>similarities</em>: nervousness, fear of failure, and feeling alone.'},
+  'C':{ok:true,msg:'<strong>Correct!</strong> The paragraph develops three points of similarity (nervousness, fear of failure, feeling alone), so the topic sentence should announce <em>similarities</em>.'},
+  'D':{ok:false,msg:'<strong>Not quite.</strong> Loneliness is only one of the three points discussed. A topic sentence must cover the whole paragraph, not one detail.'}
+};
+document.querySelectorAll('#q-options .quiz-option').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('#q-options .quiz-option').forEach(o=>{
+      o.classList.remove('correct','wrong');
+    });
+    const letter=opt.querySelector('.letter').textContent.replace('.','');
+    const result=fbMessages[letter];
+    opt.classList.add(result.ok?'correct':'wrong');
+    if(result.ok){
+      // also light up the correct one if user clicked wrong (already done above)
+    }else{
+      // show correct answer
+      document.querySelectorAll('#q-options .quiz-option').forEach(o=>{
+        if(o.dataset.correct==='true') o.classList.add('correct');
+      });
+    }
+    fb.innerHTML=result.msg;
+    fb.classList.add('show');
+  });
+});
+</script>
+</body>
+</html>
